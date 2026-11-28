@@ -21,9 +21,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-
-# ---------------- CUSTOM DESIGN ----------------
-
 # ---------------- PREMIUM DESIGN SYSTEM ----------------
 
 st.markdown("""
