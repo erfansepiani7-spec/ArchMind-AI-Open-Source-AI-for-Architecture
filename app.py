@@ -5,7 +5,10 @@ from tools.architecture_prompt_builder import (
     generate_architecture_prompt
 )
 from site_analysis import SiteData, analyze_site
-
+from environmental_analysis import (
+    EnvironmentalData,
+    generate_environmental_report
+)
 st.set_page_config(
     page_title="ArchMind AI",
     page_icon="🏛️",
@@ -143,3 +146,75 @@ if submitted:
 
     except ValueError as error:
         st.error(str(error))
+st.divider()
+
+st.header("Environmental Analysis")
+
+st.write(
+    "Explore preliminary solar, wind, and climate "
+    "strategies for your architectural project."
+)
+
+with st.form("environmental_analysis_form"):
+
+    orientation = st.selectbox(
+        "Building / Site Orientation",
+        ["North", "South", "East", "West"]
+    )
+
+    climate = st.selectbox(
+        "Climate",
+        [
+            "Temperate",
+            "Hot and Dry",
+            "Hot and Humid",
+            "Cold",
+            "Mediterranean"
+        ]
+    )
+
+    prevailing_wind = st.selectbox(
+        "Prevailing Wind Direction",
+        [
+            "North",
+            "South",
+            "East",
+            "West",
+            "Northeast",
+            "Northwest",
+            "Southeast",
+            "Southwest",
+            "Unknown"
+        ]
+    )
+
+    environmental_submit = st.form_submit_button(
+        "Generate Environmental Report"
+    )
+
+if environmental_submit:
+
+    environmental_data = EnvironmentalData(
+        orientation=orientation,
+        climate=climate,
+        prevailing_wind=prevailing_wind
+    )
+
+    environmental_report = generate_environmental_report(
+        environmental_data
+    )
+
+    st.subheader("Environmental Report")
+
+    st.text_area(
+        "Analysis Results",
+        environmental_report,
+        height=400
+    )
+
+    st.download_button(
+        "Download Environmental Report",
+        data=environmental_report,
+        file_name="archmind_environmental_analysis.txt",
+        mime="text/plain"
+    )
