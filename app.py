@@ -4,6 +4,7 @@ import streamlit as st
 from tools.architecture_prompt_builder import (
     generate_architecture_prompt
 )
+from site_analysis import SiteData, analyze_site
 
 st.set_page_config(
     page_title="ArchMind AI",
@@ -64,3 +65,81 @@ if st.button("Generate Architecture Prompt"):
 
 st.divider()
 st.caption("ArchMind AI | Open Source Project")
+st.divider()
+
+st.header("Site Analysis")
+st.write("Generate a preliminary architectural site analysis.")
+
+with st.form("site_analysis_form"):
+    location = st.text_input("Site Location", "Example Site")
+
+    area = st.number_input(
+        "Site Area (m²)", min_value=1.0, value=600.0
+    )
+
+    length = st.number_input(
+        "Site Length (m)", min_value=1.0, value=30.0
+    )
+
+    width = st.number_input(
+        "Site Width (m)", min_value=1.0, value=20.0
+    )
+
+    orientation = st.selectbox(
+        "Site Orientation",
+        ["North", "South", "East", "West", "Northeast",
+         "Northwest", "Southeast", "Southwest"]
+    )
+
+    road_access = st.selectbox(
+        "Road Access",
+        ["North side", "South side", "East side",
+         "West side", "Multiple sides", "No direct access"]
+    )
+
+    climate = st.selectbox(
+        "Climate",
+        ["Temperate", "Hot and Dry", "Hot and Humid",
+         "Cold", "Mediterranean"]
+    )
+
+    slope = st.selectbox(
+        "Site Slope",
+        ["Nearly flat", "Gentle slope", "Steep slope"]
+    )
+
+    surroundings = st.text_area(
+        "Surrounding Context",
+        "Residential buildings"
+    )
+
+    submitted = st.form_submit_button("Analyze Site")
+
+if submitted:
+    try:
+        site = SiteData(
+            location=location,
+            area=area,
+            length=length,
+            width=width,
+            orientation=orientation,
+            road_access=road_access,
+            climate=climate,
+            slope=slope,
+            surroundings=surroundings
+        )
+
+        result = analyze_site(site)
+
+        st.subheader("Site Analysis Report")
+        st.text_area("Analysis Result", result, height=450)
+
+        st.download_button(
+            "Download Site Analysis",
+            data=result,
+            file_name="archmind_site_analysis.txt",
+            mime="text/plain"
+        )
+
+    except ValueError as error:
+        st.error(str(error))
