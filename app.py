@@ -9,6 +9,7 @@ from environmental_analysis import (
     EnvironmentalData,
     generate_environmental_report
 )
+from space_planner import Space, generate_space_report
 st.set_page_config(
     page_title="ArchMind AI",
     page_icon="🏛️",
@@ -191,6 +192,96 @@ with st.form("environmental_analysis_form"):
     environmental_submit = st.form_submit_button(
         "Generate Environmental Report"
     )
+
+st.divider()
+
+st.header("Architectural Space Planner")
+
+st.write(
+    "Create a preliminary architectural space program "
+    "and calculate the total required area."
+)
+
+if "planned_spaces" not in st.session_state:
+    st.session_state.planned_spaces = []
+
+with st.form("space_planner_form"):
+
+    space_name = st.text_input(
+        "Space Name",
+        placeholder="Example: Living Room"
+    )
+
+    category = st.selectbox(
+        "Space Category",
+        [
+            "Living",
+            "Private",
+            "Public",
+            "Service",
+            "Circulation",
+            "Recreation",
+            "Other"
+        ]
+    )
+
+    unit_area = st.number_input(
+        "Area per Unit (m²)",
+        min_value=0.1,
+        value=20.0
+    )
+
+    quantity = st.number_input(
+        "Number of Spaces",
+        min_value=1,
+        value=1,
+        step=1
+    )
+
+    add_space = st.form_submit_button("Add Space")
+
+if add_space:
+    if space_name.strip():
+        st.session_state.planned_spaces.append(
+            Space(
+                name=space_name.strip(),
+                area=unit_area,
+                quantity=int(quantity),
+                category=category
+            )
+        )
+        st.success(f"{space_name} added successfully.")
+    else:
+        st.warning("Please enter a space name.")
+
+if st.session_state.planned_spaces:
+
+    st.subheader("Space Program")
+
+    report, results, total_area = generate_space_report(
+        st.session_state.planned_spaces
+    )
+
+    st.dataframe(
+        results,
+        use_container_width=True
+    )
+
+    st.metric(
+        "Total Program Area",
+        f"{total_area:.2f} m²"
+    )
+
+    st.download_button(
+        "Download Space Program",
+        data=report,
+        file_name="archmind_space_program.txt",
+        mime="text/plain"
+    )
+
+    if st.button("Clear All Spaces"):
+        st.session_state.planned_spaces = []
+        st.rerun()
 
 if environmental_submit:
 
