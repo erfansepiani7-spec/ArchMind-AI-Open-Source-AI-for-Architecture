@@ -215,71 +215,173 @@ st.sidebar.caption("Open-source architectural tools")
 
 # ---------------- DASHBOARD ----------------
 
+# ---------------- PREMIUM DASHBOARD ----------------
+
 if page == "Dashboard":
 
-    st.title("ARCHMIND AI")
-    st.subheader("Architectural Design Workspace")
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #252A31, #171A20);
+        border: 1px solid #41454C;
+        border-radius: 20px;
+        padding: 42px 36px;
+        margin-bottom: 30px;
+    ">
+        <div style="
+            color: #C5A77A;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        ">
+            ARCHITECTURE · TECHNOLOGY · CREATIVITY
+        </div>
 
-    st.write(
-        "An open-source platform for architectural "
-        "design exploration, site assessment, "
-        "environmental analysis and space planning."
-    )
+        <h1 style="
+            font-size: 46px;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            color: #F4F1EB;
+        ">
+            Design beyond boundaries.
+        </h1>
 
-    st.divider()
+        <p style="
+            color: #B8B8B8;
+            font-size: 16px;
+            max-width: 650px;
+            line-height: 1.8;
+        ">
+            An open-source architectural workspace
+            for design exploration, environmental
+            thinking and spatial development.
+        </p>
+
+        <div style="
+            color: #C5A77A;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 24px;
+        ">
+            OPEN-SOURCE DESIGN STUDIO
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("## Workspace Overview")
 
     col1, col2, col3 = st.columns(3)
 
-    col1.metric("Active Modules", "4")
-    col2.metric("Platform Version", "0.6")
-    col3.metric("API Cost", "$0")
+    col1.metric("Design Modules", "4")
+    col2.metric("Platform Version", "0.7")
+    col3.metric("External API Cost", "$0")
 
-    st.divider()
+    st.markdown("---")
 
-    st.header("Available Tools")
+    st.markdown("## Explore Your Workspace")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("### Architecture Prompt Builder")
-        st.write(
-            "Generate structured prompts for "
-            "architectural design concepts."
-        )
+        st.markdown("""
+        <div style="
+            background: linear-gradient(145deg,#292E36,#1D2128);
+            border: 1px solid #454A54;
+            border-radius: 16px;
+            padding: 25px;
+            min-height: 160px;
+            margin-bottom: 15px;
+        ">
+            <div style="font-size:28px;color:#C5A77A;">✦</div>
+            <h3>Prompt Studio</h3>
+            <p style="color:#B8B8B8;">
+                Develop structured architectural
+                design prompts and creative concepts.
+            </p>
+            <small style="color:#C5A77A;">
+                DESIGN GENERATION
+            </small>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.markdown("### Site Analysis")
-        st.write(
-            "Create preliminary reports about "
-            "site conditions and accessibility."
-        )
+        st.markdown("""
+        <div style="
+            background: linear-gradient(145deg,#292E36,#1D2128);
+            border: 1px solid #454A54;
+            border-radius: 16px;
+            padding: 25px;
+            min-height: 160px;
+        ">
+            <div style="font-size:28px;color:#C5A77A;">⌖</div>
+            <h3>Site Intelligence</h3>
+            <p style="color:#B8B8B8;">
+                Explore preliminary site conditions,
+                access and design considerations.
+            </p>
+            <small style="color:#C5A77A;">
+                SITE ASSESSMENT
+            </small>
+        </div>
+        """, unsafe_allow_html=True)
 
     with col2:
-        st.markdown("### Environmental Analysis")
-        st.write(
-            "Explore solar orientation, wind "
-            "and climate design strategies."
-        )
+        st.markdown("""
+        <div style="
+            background: linear-gradient(145deg,#292E36,#1D2128);
+            border: 1px solid #454A54;
+            border-radius: 16px;
+            padding: 25px;
+            min-height: 160px;
+            margin-bottom: 15px;
+        ">
+            <div style="font-size:28px;color:#C5A77A;">☼</div>
+            <h3>Environmental Studio</h3>
+            <p style="color:#B8B8B8;">
+                Explore solar orientation, wind
+                and climate-responsive strategies.
+            </p>
+            <small style="color:#C5A77A;">
+                ENVIRONMENTAL DESIGN
+            </small>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.markdown("### Space Planner")
-        st.write(
-            "Create architectural space programs "
-            "and calculate total areas."
-        )
+        st.markdown("""
+        <div style="
+            background: linear-gradient(145deg,#292E36,#1D2128);
+            border: 1px solid #454A54;
+            border-radius: 16px;
+            padding: 25px;
+            min-height: 160px;
+        ">
+            <div style="font-size:28px;color:#C5A77A;">▦</div>
+            <h3>Space Planner</h3>
+            <p style="color:#B8B8B8;">
+                Organize spatial requirements
+                and calculate preliminary areas.
+            </p>
+            <small style="color:#C5A77A;">
+                SPATIAL PROGRAMMING
+            </small>
+        </div>
+        """, unsafe_allow_html=True)
 
-    st.divider()
+    st.markdown("---")
 
-    st.subheader("Project Information")
-
-    st.write(
-        "ArchMind AI is an open-source initiative "
-        "focused on AI-assisted architectural workflows."
-    )
-
-    st.info(
-        "Select a tool from the sidebar to start working."
-    )
-
-
+    st.markdown("""
+    <div style="
+        padding: 25px;
+        border-left: 3px solid #C5A77A;
+        background: #1D2128;
+        border-radius: 5px 12px 12px 5px;
+    ">
+        <h3>Our Vision</h3>
+        <p style="color:#B8B8B8;line-height:1.8;">
+            Making architectural exploration more accessible
+            through open-source software, computational
+            design and intelligent workflows.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 # ---------------- PROMPT BUILDER ----------------
 
 elif page == "Prompt Builder":
