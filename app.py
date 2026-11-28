@@ -24,55 +24,165 @@ st.set_page_config(
 
 # ---------------- CUSTOM DESIGN ----------------
 
+# ---------------- PREMIUM DESIGN SYSTEM ----------------
+
 st.markdown("""
 <style>
+
+/* Main application */
 .stApp {
-    background-color: #111318;
-    color: #F2F2F2;
+    background: #111318;
+    color: #F4F1EB;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
+/* Main content spacing */
+.block-container {
+    max-width: 1450px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Sidebar */
 section[data-testid="stSidebar"] {
-    background-color: #191C22;
-}
-
-.stSidebar {
+    background: linear-gradient(180deg, #191C22, #111318);
     border-right: 1px solid #30343B;
 }
 
-h1, h2, h3 {
-    color: #FFFFFF;
+section[data-testid="stSidebar"] h1 {
+    color: #C5A77A;
+    font-size: 1.65rem;
+    letter-spacing: 3px;
 }
 
-div[data-testid="stMetric"] {
-    background-color: #20242C;
-    padding: 18px;
-    border-radius: 12px;
+section[data-testid="stSidebar"] p {
+    color: #A7A7A7;
+}
+
+/* Navigation */
+section[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 9px;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    background: #22262D;
     border: 1px solid #343943;
+    border-radius: 10px;
+    padding: 11px 14px;
+    transition: all 0.2s ease;
 }
 
-.stButton button {
-    border-radius: 8px;
-    border: 1px solid #777777;
-    background-color: #292D35;
-    color: white;
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    border-color: #C5A77A;
+    background: #2B2F36;
 }
 
-.stButton button:hover {
-    border-color: white;
-    color: white;
+/* Headings */
+h1 {
+    color: #F4F1EB !important;
+    font-size: 2.7rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -1px;
 }
 
+h2, h3 {
+    color: #E8E2D8 !important;
+}
+
+/* Text */
+p, label {
+    color: #C6C6C6;
+}
+
+/* Dividers */
+hr {
+    border-color: #343943;
+}
+
+/* Input fields */
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    background: #20242C !important;
+    color: #FFFFFF !important;
+    border: 1px solid #3A404A !important;
+    border-radius: 9px !important;
+}
+
+/* Select boxes */
+.stSelectbox div[data-baseweb="select"] > div {
+    background: #20242C;
+    border-color: #3A404A;
+    border-radius: 9px;
+}
+
+/* Buttons */
+.stButton button,
+.stDownloadButton button,
+.stFormSubmitButton button {
+    background: linear-gradient(135deg, #C5A77A, #A98A60);
+    color: #171717 !important;
+    border: none;
+    border-radius: 9px;
+    padding: 0.55rem 1.1rem;
+    font-weight: 650;
+    transition: all 0.2s ease;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover,
+.stFormSubmitButton button:hover {
+    background: #E0C69F;
+    border: none;
+    transform: translateY(-2px);
+}
+
+/* Metrics */
+div[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #252A32, #1B1F26);
+    padding: 22px;
+    border: 1px solid #373D47;
+    border-radius: 14px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #B5B5B5;
+}
+
+div[data-testid="stMetricValue"] {
+    color: #D7B98D;
+}
+
+/* Forms and dataframes */
 div[data-testid="stForm"] {
-    background-color: #191C22;
-    padding: 18px;
+    background: #191D24;
+    border: 1px solid #343943;
+    padding: 22px;
+    border-radius: 15px;
+}
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid #343943;
     border-radius: 12px;
-    border: 1px solid #30343B;
+}
+
+/* Download buttons */
+.stDownloadButton {
+    margin-top: 12px;
+}
+
+/* Alerts */
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    visibility: hidden;
 }
 
 </style>
 """, unsafe_allow_html=True)
-
-
 # ---------------- SESSION STATE ----------------
 
 if "planned_spaces" not in st.session_state:
